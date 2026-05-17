@@ -73,7 +73,7 @@
 
     <!-- Main Content -->
     <main class="flex-1 flex flex-col overflow-y-auto">
-        <header class="flex-shrink-0 h-16 bg-gray-800 border-b border-gray-700 flex items-center justify-between px-8 shadow-sm">
+        <header class="shrink-0 h-16 bg-gray-800 border-b border-gray-700 flex items-center justify-between px-8 shadow-sm">
             <h2 class="text-lg font-bold text-white tracking-wide">@yield('title')</h2>
             
             <div class="flex items-center gap-6">

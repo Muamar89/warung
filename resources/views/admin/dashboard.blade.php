@@ -6,7 +6,7 @@
     <!-- Stats Row -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <!-- Total Pesanan -->
-        <div class="relative bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-3xl shadow-lg border border-gray-700 hover:border-blue-500 transition-all duration-300 group overflow-hidden">
+        <div class="relative bg-linear-to-br from-gray-800 to-gray-900 p-6 rounded-3xl shadow-lg border border-gray-700 hover:border-blue-500 transition-all duration-300 group overflow-hidden">
             <div class="absolute -right-4 -top-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fa fa-shopping-cart text-8xl text-blue-500"></i>
             </div>
@@ -15,7 +15,7 @@
         </div>
         
         <!-- Lunas -->
-        <div class="relative bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-3xl shadow-lg border border-gray-700 hover:border-green-500 transition-all duration-300 group overflow-hidden">
+        <div class="relative bg-linear-to-br from-gray-800 to-gray-900 p-6 rounded-3xl shadow-lg border border-gray-700 hover:border-green-500 transition-all duration-300 group overflow-hidden">
             <div class="absolute -right-4 -top-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fa fa-check-circle text-8xl text-green-500"></i>
             </div>
@@ -24,7 +24,7 @@
         </div>
 
         <!-- Belum Lunas -->
-        <div class="relative bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-3xl shadow-lg border border-gray-700 hover:border-yellow-500 transition-all duration-300 group overflow-hidden">
+        <div class="relative bg-linear-to-br from-gray-800 to-gray-900 p-6 rounded-3xl shadow-lg border border-gray-700 hover:border-yellow-500 transition-all duration-300 group overflow-hidden">
             <div class="absolute -right-4 -top-4 opacity-10 group-hover:opacity-20 transition-opacity">
                 <i class="fa fa-clock text-8xl text-yellow-500"></i>
             </div>

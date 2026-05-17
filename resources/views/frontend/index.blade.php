@@ -62,7 +62,7 @@
     @if($template->gambar_slide)
     <div class="px-4 py-3">
         <div class="rounded-2xl overflow-hidden shadow-sm">
-            <img src="{{ asset('assets/gambar/slide/' . $template->gambar_slide) }}" class="w-full aspect-[2/1] object-cover" alt="Promo">
+            <img src="{{ asset('assets/gambar/slide/' . $template->gambar_slide) }}" class="w-full aspect-2/1 object-cover" alt="Promo">
         </div>
     </div>
     @endif
@@ -80,7 +80,7 @@
     </div>
 
     <!-- Recent Order Notification -->
-    <div id="order-toast" class="fixed bottom-4 left-4 z-40 hidden transition-all duration-500 ease-in-out transform translate-x-[-100%]">
+    <div id="order-toast" class="fixed bottom-4 left-4 z-40 hidden transition-all duration-500 ease-in-out transform -translate-x-full">
         <div class="bg-white p-3 rounded-2xl shadow-lg border border-gray-100 flex items-center gap-3 pr-6">
             <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
                 <i class="fa fa-bell text-green-600"></i>
@@ -171,10 +171,10 @@
     </div>
 
     <!-- Cart Overlay / Modal -->
-    <div id="cart-modal" class="fixed inset-0 z-50 hidden flex justify-end items-end md:items-stretch">
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden justify-end items-end md:items-stretch">
         <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeCart()"></div>
-        <div class="relative w-full md:max-w-md bg-white rounded-t-[32px] md:rounded-t-none md:rounded-l-[32px] mt-auto md:mt-0 h-[90%] md:h-full flex flex-col shadow-2xl transition-all duration-300 transform translate-y-full md:translate-y-0 md:translate-x-full" id="cart-content">
-            <div class="p-6 flex items-center justify-between border-b border-gray-100 flex-shrink-0">
+        <div class="relative w-full md:max-w-md bg-white rounded-t-4xl md:rounded-t-none md:rounded-l-4xl mt-auto md:mt-0 h-[90%] md:h-full flex flex-col shadow-2xl transition-all duration-300 transform translate-y-full md:translate-y-0 md:translate-x-full" id="cart-content">
+            <div class="p-6 flex items-center justify-between border-b border-gray-100 shrink-0">
                 <h2 class="text-xl font-bold">Keranjang Belanja</h2>
                 <button onclick="closeCart()" class="text-gray-400 p-1 hover:text-red-500 transition"><i class="fa fa-times text-xl"></i></button>
             </div>
@@ -214,10 +214,10 @@
     </div>
 
     <!-- Info Drawer -->
-    <div id="info-drawer" class="fixed inset-0 z-50 hidden flex justify-end items-end md:items-stretch">
+    <div id="info-drawer" class="fixed inset-0 z-50 hidden justify-end items-end md:items-stretch">
         <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeInfo()"></div>
-        <div class="relative w-full md:max-w-md bg-white rounded-t-[32px] md:rounded-t-none md:rounded-l-[32px] mt-auto md:mt-0 h-[90%] md:h-full flex flex-col shadow-2xl transition-all duration-300 transform translate-y-full md:translate-y-0 md:translate-x-full" id="info-content">
-            <div class="p-6 flex items-center justify-between border-b border-gray-100 flex-shrink-0">
+        <div class="relative w-full md:max-w-md bg-white rounded-t-4xl md:rounded-t-none md:rounded-l-4xl mt-auto md:mt-0 h-[90%] md:h-full flex flex-col shadow-2xl transition-all duration-300 transform translate-y-full md:translate-y-0 md:translate-x-full" id="info-content">
+            <div class="p-6 flex items-center justify-between border-b border-gray-100 shrink-0">
                 <h2 id="info-title" class="text-xl font-bold">Info</h2>
                 <button onclick="closeInfo()" class="text-gray-400 p-1 hover:text-red-500 transition"><i class="fa fa-times text-xl"></i></button>
             </div>
