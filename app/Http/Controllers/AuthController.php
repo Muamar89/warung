@@ -36,7 +36,7 @@ class AuthController extends Controller
             }
         }
 
-        return back()->withErrors(['email' => 'Login gagal.']);
+        return back()->with('error', 'Email atau password salah.');
     }
 
     public function logout(Request $request)

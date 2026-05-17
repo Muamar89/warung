@@ -23,6 +23,12 @@
                 <h2 class="text-4xl font-black text-white mb-2">Selamat Datang</h2>
                 <p class="text-gray-400">Silakan masuk ke akun Anda</p>
             </div>
+
+            @if(session('error'))
+                <div class="bg-red-500/10 border border-red-500 text-red-400 p-4 rounded-xl text-sm mb-6 text-center">
+                    {{ session('error') }}
+                </div>
+            @endif
             
             <div class="space-y-5">
                 <div>
