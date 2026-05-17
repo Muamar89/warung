@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Produk;
 use App\Models\Kategori;
-use App\Models\Template;
 use App\Models\Pemesan;
 use App\Models\Transaksi;
 use Illuminate\Http\Request;
@@ -15,7 +14,6 @@ class HomeController extends Controller
     public function index(Request $request)
     {
         $kategoris = Kategori::all();
-        $template = Template::find(1);
         
         $query = Produk::with('kategori');
         
@@ -29,7 +27,7 @@ class HomeController extends Controller
 
         $produks = $query->paginate(20);
 
-        return view('frontend.index', compact('kategoris', 'template', 'produks'));
+        return view('frontend.index', compact('kategoris', 'produks'));
     }
 
     public function checkout(Request $request)
