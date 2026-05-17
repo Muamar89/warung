@@ -22,6 +22,7 @@ class TemplateController extends Controller
         $template = Template::find(1);
         
         $data = $request->validate([
+            'nama_toko' => 'nullable',
             'alamat_toko' => 'nullable',
             'fb_toko' => 'nullable',
             'ig_toko' => 'nullable',
@@ -48,6 +49,7 @@ class TemplateController extends Controller
             $template->gambar_slide = $name;
         }
 
+        $template->nama_toko = $request->nama_toko;
         $template->alamat_toko = $request->alamat_toko;
         $template->fb_toko = $request->fb_toko;
         $template->ig_toko = $request->ig_toko;

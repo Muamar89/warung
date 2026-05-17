@@ -10,6 +10,11 @@
             @csrf
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Nama Toko</label>
+                    <input type="text" name="nama_toko" value="{{ $template->nama_toko }}" class="w-full px-4 py-3 bg-gray-900 border border-gray-600 rounded-xl text-white focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <div>
                     <label class="block text-sm font-medium text-gray-400 mb-2">Logo Toko</label>
                     <input type="file" name="logo" class="w-full text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-gray-700 file:text-white hover:file:bg-gray-600">
                     @if($template->gambar_logo)

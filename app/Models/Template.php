@@ -11,6 +11,7 @@ class Template extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        'nama_toko',
         'gambar_logo',
         'gambar_slide',
         'alamat_toko',

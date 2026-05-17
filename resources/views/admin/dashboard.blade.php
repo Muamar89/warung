@@ -4,18 +4,32 @@
 
 @section('content')
     <!-- Stats Row -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div class="bg-gray-800 p-6 rounded-2xl shadow-xl border border-gray-700 hover:border-blue-500 transition-all">
-            <h3 class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Total Pesanan</h3>
-            <p class="text-3xl font-bold text-white mt-2">{{ $stats['total'] }}</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Total Pesanan -->
+        <div class="relative bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-3xl shadow-lg border border-gray-700 hover:border-blue-500 transition-all duration-300 group overflow-hidden">
+            <div class="absolute -right-4 -top-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i class="fa fa-shopping-cart text-8xl text-blue-500"></i>
+            </div>
+            <h3 class="text-gray-400 text-sm font-semibold uppercase tracking-widest">Total Pesanan</h3>
+            <p class="text-4xl font-black text-white mt-3">{{ $stats['total'] }}</p>
         </div>
-        <div class="bg-gray-800 p-6 rounded-2xl shadow-xl border border-gray-700 hover:border-blue-500 transition-all">
-            <h3 class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Lunas</h3>
-            <p class="text-3xl font-bold text-green-400 mt-2">{{ $stats['lunas'] }}</p>
+        
+        <!-- Lunas -->
+        <div class="relative bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-3xl shadow-lg border border-gray-700 hover:border-green-500 transition-all duration-300 group overflow-hidden">
+            <div class="absolute -right-4 -top-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i class="fa fa-check-circle text-8xl text-green-500"></i>
+            </div>
+            <h3 class="text-gray-400 text-sm font-semibold uppercase tracking-widest">Pesanan Lunas</h3>
+            <p class="text-4xl font-black text-green-400 mt-3">{{ $stats['lunas'] }}</p>
         </div>
-        <div class="bg-gray-800 p-6 rounded-2xl shadow-xl border border-gray-700 hover:border-blue-500 transition-all">
-            <h3 class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Belum Lunas</h3>
-            <p class="text-3xl font-bold text-yellow-400 mt-2">{{ $stats['belum_lunas'] }}</p>
+
+        <!-- Belum Lunas -->
+        <div class="relative bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-3xl shadow-lg border border-gray-700 hover:border-yellow-500 transition-all duration-300 group overflow-hidden">
+            <div class="absolute -right-4 -top-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i class="fa fa-clock text-8xl text-yellow-500"></i>
+            </div>
+            <h3 class="text-gray-400 text-sm font-semibold uppercase tracking-widest">Belum Lunas</h3>
+            <p class="text-4xl font-black text-yellow-400 mt-3">{{ $stats['belum_lunas'] }}</p>
         </div>
     </div>
 
@@ -75,9 +89,9 @@
             text: "Data tidak bisa dikembalikan!",
             icon: 'warning',
             showCancelButton: true,
+            reverseButtons: true,
             confirmButtonColor: '#ef4444',
-            cancelButtonColor: '#4b5563',
-            confirmButtonText: 'Ya, hapus!',
+            cancelButtonColor: '#4b5563',            confirmButtonText: 'Ya, hapus!',
             background: '#1f2937',
             color: '#f3f4f6',
             customClass: {
@@ -97,6 +111,7 @@
             text: "Tandai pesanan ini lunas?",
             icon: 'question',
             showCancelButton: true,
+            reverseButtons: true,
             confirmButtonColor: '#10b981',
             cancelButtonColor: '#6b7280',
             confirmButtonText: 'Ya, Lunas!',

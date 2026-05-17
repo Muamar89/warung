@@ -41,3 +41,6 @@ Route::post('/user/delete/{id}', [UserController::class, 'delete'])->name('user.
 
 Route::get('/template', [TemplateController::class, 'edit'])->name('template.edit');
 Route::post('/template/update', [TemplateController::class, 'update'])->name('template.update');
+
+Route::get('/profile/password', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.password');
+Route::post('/profile/password', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.password.update');

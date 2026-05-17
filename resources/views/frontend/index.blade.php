@@ -32,10 +32,18 @@
                 @endif
                 <h1 class="font-bold text-lg tracking-tight">{{ $template->nama_toko ?? 'Warung Q-Ta' }}</h1>
             </div>
-            <button onclick="openCart()" class="relative p-2 text-gray-600">
-                <i class="fa-solid fa-cart-shopping text-xl"></i>
-                <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
-            </button>
+            <div class="flex items-center gap-2">
+                <button onclick="showInfo('Cara Order', `{{ addslashes($template->cara_order ?? 'Belum diatur') }}`)" class="p-2 text-gray-600 hover:text-green-600 transition">
+                    <i class="fa fa-book text-xl"></i>
+                </button>
+                <button onclick="showInfo('Hubungi Kami', `{{ addslashes($template->hubungi_kami ?? 'Belum diatur') }}`)" class="p-2 text-gray-600 hover:text-green-600 transition">
+                    <i class="fa fa-headset text-xl"></i>
+                </button>
+                <button onclick="openCart()" class="relative p-2 text-gray-600">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+                </button>
+            </div>
         </div>
         
         <!-- Search Bar -->
@@ -66,6 +74,19 @@
                 {{ $k->nama_kategori }}
             </a>
         @endforeach
+    </div>
+
+    <!-- Recent Order Notification -->
+    <div id="order-toast" class="fixed bottom-4 left-4 z-40 hidden transition-all duration-500 ease-in-out transform translate-x-[-100%]">
+        <div class="bg-white p-3 rounded-2xl shadow-lg border border-gray-100 flex items-center gap-3 pr-6">
+            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                <i class="fa fa-bell text-green-600"></i>
+            </div>
+            <div>
+                <p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Baru saja dibeli</p>
+                <p id="order-text" class="text-xs font-bold text-gray-800">Budi baru saja memesan Beras</p>
+            </div>
+        </div>
     </div>
 
     <!-- Product Grid -->
@@ -116,15 +137,28 @@
     </div>
 
     <!-- Bottom Cart Bar (Floating) -->
-    <div id="cart-floating" class="fixed bottom-4 left-4 right-4 z-40 hidden">
+    <div id="cart-floating" class="fixed bottom-6 right-6 z-40 hidden md:right-10">
+        <button onclick="openCart()" class="bg-green-600 text-white p-4 rounded-full shadow-2xl flex items-center gap-3 animate-bounce hover:animate-none hover:scale-105 transition-all shadow-green-200">
+            <div class="relative">
+                <i class="fa fa-cart-shopping text-xl"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold px-1.5 rounded-full hidden">0</span>
+            </div>
+            <div class="hidden md:block text-left">
+                <p id="floating-total" class="font-bold text-sm">Rp 0</p>
+            </div>
+        </button>
+    </div>
+
+    <!-- Mobile-specific Bottom Bar -->
+    <div id="cart-floating-mobile" class="fixed bottom-4 left-4 right-4 z-40 hidden md:hidden">
         <button onclick="openCart()" class="w-full bg-green-600 text-white p-4 rounded-2xl shadow-2xl flex items-center justify-between animate-bounce shadow-green-200">
             <div class="flex items-center gap-3">
                 <div class="bg-white/20 p-2 rounded-lg">
                     <i class="fa fa-cart-shopping"></i>
                 </div>
                 <div class="text-left leading-tight">
-                    <p id="floating-count" class="text-xs opacity-90">0 Item</p>
-                    <p id="floating-total" class="font-bold text-sm">Rp 0</p>
+                    <p id="floating-count-mobile" class="text-xs opacity-90">0 Item</p>
+                    <p id="floating-total-mobile" class="font-bold text-sm">Rp 0</p>
                 </div>
             </div>
             <div class="flex items-center gap-2 font-bold text-sm uppercase tracking-wide">
@@ -176,13 +210,63 @@
         </div>
     </div>
 
+    <!-- Info Drawer -->
+    <div id="info-drawer" class="fixed inset-0 z-50 hidden flex justify-end items-end md:items-stretch">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeInfo()"></div>
+        <div class="relative w-full md:max-w-md bg-white rounded-t-[32px] md:rounded-t-none md:rounded-l-[32px] mt-auto md:mt-0 h-[90%] md:h-full flex flex-col shadow-2xl transition-all duration-300 transform translate-y-full md:translate-y-0 md:translate-x-full" id="info-content">
+            <div class="p-6 flex items-center justify-between border-b border-gray-100 flex-shrink-0">
+                <h2 id="info-title" class="text-xl font-bold">Info</h2>
+                <button onclick="closeInfo()" class="text-gray-400 p-1 hover:text-red-500 transition"><i class="fa fa-times text-xl"></i></button>
+            </div>
+            <div id="info-body" class="flex-1 overflow-y-auto p-6 text-gray-700 leading-relaxed">
+                <!-- Content -->
+            </div>
+        </div>
+    </div>
+
     <script>
         let cart = JSON.parse(localStorage.getItem('warung_cart')) || [];
         const ongkir = {{ $template->store_ongkir ?? 0 }};
 
+        function showInfo(title, content) {
+            $('#info-title').text(title);
+            $('#info-body').html(content);
+            $('#info-drawer').removeClass('hidden').addClass('flex');
+            setTimeout(() => {
+                $('#info-content').removeClass('translate-y-full md:translate-x-full').addClass('translate-y-0 md:translate-x-0');
+            }, 10);
+            $('body').addClass('overflow-hidden');
+        }
+
+        function closeInfo() {
+            $('#info-content').addClass('translate-y-full md:translate-x-full').removeClass('translate-y-0 md:translate-x-0');
+            setTimeout(() => {
+                $('#info-drawer').addClass('hidden').removeClass('flex');
+                $('body').removeClass('overflow-hidden');
+            }, 300);
+        }
+
         $(document).ready(function() {
             updateCartUI();
+            startOrderNotifications();
         });
+
+        function startOrderNotifications() {
+            const names = ['Budi', 'Siti', 'Andi', 'Dewi', 'Rudi', 'Eka', 'Fani'];
+            const products = ['Beras 5kg', 'Minyak Goreng', 'Telur 1kg', 'Gula Pasir', 'Indomie', 'Sabun Cuci'];
+            
+            setInterval(() => {
+                const randomName = names[Math.floor(Math.random() * names.length)];
+                const randomProd = products[Math.floor(Math.random() * products.length)];
+                
+                $('#order-text').text(`${randomName} baru saja memesan ${randomProd}`);
+                $('#order-toast').removeClass('hidden').removeClass('translate-x-[-100%]').addClass('translate-x-0');
+                
+                setTimeout(() => {
+                    $('#order-toast').removeClass('translate-x-0').addClass('translate-x-[-100%]');
+                }, 4000);
+            }, 8000);
+        }
 
         function addToCart(id, name, price) {
             let existing = cart.find(item => item.id === id);

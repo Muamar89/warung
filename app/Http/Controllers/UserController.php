@@ -43,7 +43,7 @@ class UserController extends Controller
 
         if ($request->user_id) {
             User::find($request->user_id)->update($data);
-            return redirect()->route('user.index')->with('success', 'User berhasil diupdate');
+            return redirect()->route('user.index')->with('success', 'User berhasil diperbarui');
         } else {
             User::create($data);
             return redirect()->route('user.index')->with('success', 'User berhasil ditambahkan');
@@ -59,7 +59,7 @@ class UserController extends Controller
     public function delete($id)
     {
         if ($id == auth()->id()) {
-            return back()->with('error', 'Tidak bisa menghapus diri sendiri');
+            return back()->with('error', 'Anda tidak dapat menghapus akun sendiri');
         }
         User::find($id)->delete();
         return redirect()->route('user.index')->with('success', 'User berhasil dihapus');

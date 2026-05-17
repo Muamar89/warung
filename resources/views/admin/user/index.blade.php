@@ -54,6 +54,7 @@
             text: "Data yang dihapus tidak bisa dikembalikan!",
             icon: 'warning',
             showCancelButton: true,
+            reverseButtons: true,
             confirmButtonColor: '#ef4444',
             cancelButtonColor: '#4b5563',
             confirmButtonText: 'Ya, hapus!',

@@ -109,6 +109,7 @@
             text: "Data yang dihapus tidak bisa dikembalikan!",
             icon: 'warning',
             showCancelButton: true,
+            reverseButtons: true,
             confirmButtonColor: '#ef4444',
             cancelButtonColor: '#4b5563',
             confirmButtonText: 'Ya, hapus!',
@@ -118,8 +119,7 @@
                 title: 'text-white',
                 htmlContainer: 'text-gray-300'
             }
-        }).then((result) => {
-            if (result.isConfirmed) {
+        }).then((result) => {            if (result.isConfirmed) {
                 document.getElementById('delete-' + id).submit();
             }
         })

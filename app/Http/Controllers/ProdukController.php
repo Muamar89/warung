@@ -17,10 +17,10 @@ class ProdukController extends Controller
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('action', function($row){
-                    $editBtn = '<a href="'.route('produk.edit', $row->id_produk).'" class="text-blue-400 hover:text-blue-300 font-semibold text-xs transition duration-150 mr-3">Edit</a>';
+                    $editBtn = '<a href="'.route('produk.edit', $row->id_produk).'" class="text-blue-400 hover:text-blue-300 font-semibold text-xs transition duration-150 mr-3"><i class="fa fa-edit"></i> Edit</a>';
                     $deleteBtn = '<form action="'.route('produk.delete', $row->id_produk).'" method="POST" id="delete-'.$row->id_produk.'" class="inline">
                                     '.csrf_field().'
-                                    <button type="button" onclick="confirmDelete('.$row->id_produk.')" class="text-red-400 hover:text-red-300 font-semibold text-xs transition duration-150">Hapus</button>
+                                    <button type="button" onclick="confirmDelete('.$row->id_produk.')" class="text-red-400 hover:text-red-300 font-semibold text-xs transition duration-150"><i class="fa fa-trash"></i> Hapus</button>
                                   </form>';
                     return $editBtn . $deleteBtn;
                 })
