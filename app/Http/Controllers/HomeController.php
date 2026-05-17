@@ -17,7 +17,7 @@ class HomeController extends Controller
         $kategoris = Kategori::all();
         $template = Template::find(1);
         
-        $query = Produk::query();
+        $query = Produk::with('kategori');
         
         if ($request->has('kategori')) {
             $query->where('id_kategori', $request->kategori);
